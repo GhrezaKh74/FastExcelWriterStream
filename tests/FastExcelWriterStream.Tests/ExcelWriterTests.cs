@@ -23,10 +23,12 @@ public class ExcelWriterTests
         Assert.True(File.Exists(path));
         Assert.True(new FileInfo(path).Length > 0);
 
-        using var zip = ZipFile.OpenRead(path);
-        Assert.NotNull(zip.GetEntry("xl/worksheets/sheet1.xml"));
-        Assert.NotNull(zip.GetEntry("xl/workbook.xml"));
-        Assert.NotNull(zip.GetEntry("xl/styles.xml"));
+        using (var zip = ZipFile.OpenRead(path))
+        {
+            Assert.NotNull(zip.GetEntry("xl/worksheets/sheet1.xml"));
+            Assert.NotNull(zip.GetEntry("xl/workbook.xml"));
+            Assert.NotNull(zip.GetEntry("xl/styles.xml"));
+        }
 
         File.Delete(path);
     }
@@ -90,6 +92,24 @@ public class ExcelWriterTests
     }
 
     [Fact]
+    public void SharpCompressZip_WritesMultipleSheets()
+    {
+        using var stream = new MemoryStream();
+        using (var writer = new ExcelWriter(stream, leaveOpen: true,
+                   options: new ExcelWriterOptions { ZipMode = ZipMode.SharpCompressZip }))
+        {
+            writer.Write("First", 1, 1);
+            var secondSheet = writer.AddSheet(new SheetConfig { Name = "Second" });
+            writer.Write("Second", 1, 1, secondSheet);
+        }
+
+        stream.Position = 0;
+        using var zip = new ZipArchive(stream, ZipArchiveMode.Read);
+        Assert.NotNull(zip.GetEntry("xl/worksheets/sheet1.xml"));
+        Assert.NotNull(zip.GetEntry("xl/worksheets/sheet2.xml"));
+    }
+
+    [Fact]
     public void AddSheet_MultipleSheets_CreatesCorrectEntries()
     {
         var path = TempFile();
@@ -100,9 +120,11 @@ public class ExcelWriterTests
             ew.Write("Sheet2 Data", 1, 1, s2);
         }
 
-        using var zip = ZipFile.OpenRead(path);
-        Assert.NotNull(zip.GetEntry("xl/worksheets/sheet1.xml"));
-        Assert.NotNull(zip.GetEntry("xl/worksheets/sheet2.xml"));
+        using (var zip = ZipFile.OpenRead(path))
+        {
+            Assert.NotNull(zip.GetEntry("xl/worksheets/sheet1.xml"));
+            Assert.NotNull(zip.GetEntry("xl/worksheets/sheet2.xml"));
+        }
 
         File.Delete(path);
     }

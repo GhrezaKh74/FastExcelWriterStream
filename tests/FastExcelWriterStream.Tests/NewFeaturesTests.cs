@@ -68,6 +68,22 @@ public class NewFeaturesTests
         File.Delete(path);
     }
 
+#if NET6_0_OR_GREATER
+    [Fact]
+    public void WriteRow_AutoDetectsDateOnlyAndTimeOnly()
+    {
+        var path = TempFile();
+        using (var ew = new ExcelWriter(path))
+            ew.WriteRow(new DateOnly(2024, 1, 15), new TimeOnly(12, 0));
+
+        var xml = ReadEntry(path, "xl/worksheets/sheet1.xml");
+        var dateSerial = new DateTime(2024, 1, 15).ToOADate().ToString(System.Globalization.CultureInfo.InvariantCulture);
+        Assert.Contains($"<v>{dateSerial}</v>", xml);
+        Assert.Contains("<v>0.5</v>", xml);
+        File.Delete(path);
+    }
+#endif
+
     [Fact]
     public void WriteRow_NullLeavesCellEmpty()
     {

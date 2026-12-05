@@ -2,6 +2,13 @@
 
 All notable changes to FastExcelWriterStream will be documented in this file.
 
+## [2.4.0] - 2026-12-05
+
+### Added
+- Added `netstandard2.0` support for .NET Framework 4.7.2+ and .NET Core 2.0+.
+- Added a `net6.0` build with `DateOnly`/`TimeOnly` detection on .NET 6 and later.
+- Run tests on .NET Framework 4.8, .NET 8, and .NET 10 in the release workflow.
+
 ## [2.3.1] - 2026-06-21
 
 ### Added

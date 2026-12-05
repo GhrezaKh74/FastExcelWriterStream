@@ -167,13 +167,13 @@ public sealed class ExcelWriter : IDisposable
 
         if (_options.ZipMode == ZipMode.StreamingZip)
         {
-            var (prevStream, prevWriter) = _streamingWriters[^1];
+            var (prevStream, prevWriter) = _streamingWriters[_streamingWriters.Count - 1];
             if (!prevWriter.IsDisposed) prevWriter.Dispose();
             prevStream.Dispose();
         }
         else // SharpCompressZip
         {
-            var (prevStream, prevWriter) = _sharpWriters[^1];
+            var (prevStream, prevWriter) = _sharpWriters[_sharpWriters.Count - 1];
             if (!prevWriter.IsDisposed) prevWriter.Dispose();
             prevStream?.Dispose();
         }
@@ -357,14 +357,14 @@ public sealed class ExcelWriter : IDisposable
         {
             if (_options.ZipMode == ZipMode.StreamingZip)
             {
-                var (prevStream, prevWriter) = _streamingWriters[^1];
+                var (prevStream, prevWriter) = _streamingWriters[_streamingWriters.Count - 1];
                 if (!prevWriter.IsDisposed) prevWriter.Dispose();
                 prevStream.Dispose();
             }
             else // SharpCompressZip
             {
                 // SheetWriter رو ببند تا buffer flush بشه
-                var (prevStream, prevWriter) = _sharpWriters[^1];
+                var (prevStream, prevWriter) = _sharpWriters[_sharpWriters.Count - 1];
                 if (!prevWriter.IsDisposed) prevWriter.Dispose();
                 // stream رو هم ببند تا ZipWriter بتونه entry جدید باز کنه
                 prevStream?.Dispose();

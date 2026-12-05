@@ -1,17 +1,14 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <!-- Multi-targeting:
-           netstandard2.1 → .NET Core 3.1, .NET 5+, Mono, Xamarin, Unity
-           net10.0        → modern build (no extra SharpCompress dependencies) -->
-    <TargetFrameworks>netstandard2.1;net10.0</TargetFrameworks>
+    <TargetFrameworks>netstandard2.0;netstandard2.1;net6.0;net10.0</TargetFrameworks>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <LangVersion>latest</LangVersion>
 
     <!-- ═══ NuGet Package Metadata ═══ -->
     <PackageId>FastExcelWriterStream</PackageId>
-    <Version>2.3.1</Version>
+    <Version>2.4.0</Version>
     <Authors>GholamReza Khalaji</Authors>
     <Company>Bsi</Company>
     <Copyright>Copyright © 2026 GholamReza Khalaji</Copyright>
@@ -19,7 +16,7 @@
     <Title>FastExcelWriterStream — Fast Streaming Excel Writer for .NET</Title>
     <Description>
       Lightweight, extremely fast and memory efficient Excel (.xlsx) writer for .NET.
-      Multi-targets .NET Standard 2.1 (.NET Core 3.1, .NET 5+) and .NET 10.
+      Supports .NET Framework 4.7.2+, .NET Core 2.0+, and modern .NET.
       Streams data directly to file with no memory footprint.
       Supports multiple sheets, auto sheet split, styles, freeze panes,
       RTL, auto column width, merge cells, formulas, and number formats.
@@ -32,13 +29,9 @@
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageReleaseNotes>
-      v2.3.1 — Multi-targeting + worksheet order fix.
-      - Now targets netstandard2.1 (.NET Core 3.1, .NET 5+) and net10.0
-      - DateOnly/TimeOnly support is compiled only on .NET 6+ targets
-      - Fixed invalid OOXML element order (sheetViews now precedes cols) that
-        caused Excel to prompt for recovery when using ColumnsWidth with
-        freeze panes / RTL
-      - No public API changes; net10.0 build is unchanged
+      v2.4.0 — Adds .NET Standard 2.0 and .NET 6 targets.
+      - Supports .NET Framework 4.7.2+ and .NET Core 2.0+.
+      - DateOnly/TimeOnly detection is available on .NET 6 and later.
     </PackageReleaseNotes>
 
     <!-- ═══ Build Settings ═══ -->
